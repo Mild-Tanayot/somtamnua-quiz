@@ -274,7 +274,7 @@ body.player #app{padding:12px 12px 96px}
    - ถ้ามีเซิร์ฟเวอร์ PeerJS ของตัวเอง ใส่ host/port/path ใน PEER_OPTIONS ได้ */
 window.QUIZ_CONFIG = {
   ID_PREFIX: 'crg-somtamnua-quiz-v1-',   // ใช้แยกห้องของเกมนี้ออกจากคนอื่นบนเซิร์ฟเวอร์กลาง
-  MAX_PLAYERS: 100,   // จำนวนผู้เล่นสูงสุดต่อห้อง (แนะนำไม่เกิน ~100 ต่อจอ Admin หนึ่งเครื่อง)
+  MAX_PLAYERS: 0,     // จำนวนผู้เล่นสูงสุดต่อห้อง (0 = ไม่จำกัด)
   PEER_OPTIONS: { debug: 1 }
 };
 (function(){ // สำหรับทดสอบ: ?peerhost=localhost&peerport=9000
@@ -3012,7 +3012,7 @@ function onMsg(conn, d) {
       if (H.phase === 'setup') return reject('ห้องยังไม่พร้อม');
       if (H.phase === 'end') return reject('เกมนี้จบแล้ว รอ Admin เริ่มรอบใหม่');
       if ([...H.players.values()].some(x => x.name.toLowerCase() === name.toLowerCase())) return reject('ชื่อนี้มีคนใช้แล้ว ลองชื่ออื่นนะ');
-      if (H.players.size >= CFG.MAX_PLAYERS) return reject('ห้องเต็มแล้ว');
+      if (CFG.MAX_PLAYERS > 0 && H.players.size >= CFG.MAX_PLAYERS) return reject('ห้องเต็มแล้ว');
       p = { pid, name, score: 0, streak: 0, best: 0, correct: 0, res: null, hist: {}, joinedAt: Date.now() };
       H.players.set(pid, p);
       if (H.phase === 'lobby' && Date.now() - (H.lastPop || 0) > 120) { H.lastPop = Date.now(); Snd.fx.click(); }

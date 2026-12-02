@@ -269,7 +269,7 @@ body.player #app{padding:12px 12px 96px}
    - ถ้ามีเซิร์ฟเวอร์ PeerJS ของตัวเอง ใส่ host/port/path ใน PEER_OPTIONS ได้ */
 window.QUIZ_CONFIG = {
   ID_PREFIX: 'crg-somtamnua-quiz-v1-',   // ใช้แยกห้องของเกมนี้ออกจากคนอื่นบนเซิร์ฟเวอร์กลาง
-  MAX_PLAYERS: 100,   // จำนวนผู้เล่นสูงสุดต่อห้อง (แนะนำไม่เกิน ~100 ต่อจอ Admin หนึ่งเครื่อง)
+  MAX_PLAYERS: 0,     // จำนวนผู้เล่นสูงสุดต่อห้อง (0 = ไม่จำกัด)
   PEER_OPTIONS: { debug: 1 }
 };
 (function(){ // สำหรับทดสอบ: ?peerhost=localhost&peerport=9000
