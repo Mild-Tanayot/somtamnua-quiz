@@ -2600,43 +2600,29 @@ var qrcode = function() {
 </script>
 <script>
 /* ---- questions.js ---- */
-/* คำถามทั้งหมด — แก้ไข/เพิ่มคำถามได้ที่ไฟล์นี้ไฟล์เดียว (c = ลำดับคำตอบที่ถูก เริ่มนับจาก 0) */
-window.QUESTIONS = [
- {q:"เมนู Signature ของร้านส้มตำนัว มีเมนูอะไรบ้าง", a:[
-   "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง",
-   "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมูทอด คอหมูย่าง",
-   "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู ไก่ย่าง",
-   "ตำซั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง"], c:0},
- {q:"เมนูที่ใส่ขนมจีนมีเมนูอะไรบ้าง", a:[
-   "ตำมั่ว ตำเส้นเล็ก ผัดขนมจีน","ตำมั่ว ยำวุ้นเส้น ผัดขนมจีน","ตำมั่ว ตำซั่ว ผัดขนมจีน","ตำมั่ว ตำเส้นเล็ก ยำรวมมิตร"], c:1},
- {q:"ปลาที่นำมาทำเมนูอาหารในร้านส้มตำนัวมีปลาอะไรบ้าง", a:[
-   "ปลานิล ปลากระพง ปลาดุก","ปลาดุก ปลาแซลมอน ปลากระพง","ปลากระพง ปลาดุก ปลาทับทิม","ถูกทั้งข้อ 1 และ 2"], c:0},
- {q:"เมนูตำอะไรในร้านที่ใส่ กะปิ", a:["ตำมั่ว","ตำมะม่วง","ตำเส้นเล็ก","ตำหลวงพระบาง"], c:3},
- {q:"เมนูอาหารอะไรบ้างที่ใส่เห็ดฟาง", a:[
-   "ต้มยำกุ้ง ต้มผักหวาน ยำเห็ดรวม","แกงลาว ต้มแซ่บกระดูกอ่อน ลาบเป็ดคั่ว","ต้มยำเห็ดรวม ยำรวมมิตร ต้มยำปลากระพง","ถูกทุกข้อ"], c:0},
- {q:"เครื่องดื่มอะไรบ้างที่ทำมาจากผลไม้สด", a:[
-   "น้ำลำไยสีทอง แตงโมปั่น","แตงโมปั่น มะพร้าวปั่น","มะพร้าวปั่น ชามะนาว","มะม่วงปั่น ลำไยสีทอง"], c:1},
- {q:"เมนูส้มตำอะไรบ้างที่ใส่ถั่วลิสงคั่ว", a:[
-   "ตำไทย ตำไทยปู ตำเส้นเล็ก","ตำข้าวโพด ตำโคราช ตำไทย","ตำไทย ตำปู ตำมั่วไทย","ตำไทย ตำไทยไข่เค็ม ตำปู"], c:1},
- {q:"เมนูอะไรบ้างที่ใส่ปลาร้าหรือน้ำนัว", a:[
-   "ลาบหมู ต้มผักหวาน ยำรวมมิตร","น้ำตกคอหมูย่าง ต้มยำเห็ด ยำแซลมอน","ตับหวาน ผัดขนมจีน ยำมาม่า","ผัดขนมจีน ต้มผักหวาน ยำคอหมูย่าง"], c:2},
- {q:"น้ำจิ้มแจ่วเสิร์ฟคู่เมนูกับอะไรบ้าง", a:[
-   "หมูยอสด คอหมูย่าง ไก่ย่าง ไข่เจียว","คอหมูย่าง ไก่ตะกร้า เนื้อย่าง หมูแดดเดียว","เนื้อย่าง กุ้งฝอยทอด ปลาทอดกรอบ หมูยอทอด","ไก่ย่าง คอหมูย่าง ไก่ตะกร้า เนื้อย่าง"], c:3},
- {q:"เมนูอาหารอะไรบ้างที่ใส่ไข่", a:[
-   "ข้าวผัดหมูแดด ข้าวผัดประจำบ้าน ผัดขนมจีน ไข่เจียว","ข้าวผัดประจำบ้าน ผัดขนมจีน ไข่เจียวหมูสับ","ข้าวผัดคอหมูย่าง ผัดผักหวาน ข้าวผัดประจำบ้าน","ผัดผักหวาน ข้าวผัดประจำบ้าน ข้าวผัดประจำบ้าน ไข่เจียว"], c:2},
- {q:"เมนูส้มตำอะไรบ้างที่มีวัตถุดิบที่เป็นส่วนผสมของเนื้อสัตว์", a:[
-   "ตำเส้นเล็ก ตำมั่ว ตำหลวงพระบาง ตำหมูยอ","ตำแซลมอน ตำมั่ว ตำเส้นเล็ก ตำซั่ว","ตำเส้นเล็ก ตำหมูยอ ตำกุ้งสุก ตำซั่ว","ตำซั่ว ตำแซลมอน ตำกุ้งสด ตำมั่ว"], c:0},
- {q:"เมนูผัดขนมจีน ใส่ส่วนผสมและมีวัตถุดิบอะไรบ้าง", a:[
-   "หมูยอ หมูหยอง แครอท กากหมู","หมูยอ หมูหยอง แครอท แคบหมู","หมูยอ หมูหยอง กุนเชียง กากหมู","ถูกทุกข้อ"], c:1},
- {q:"เครื่องดื่มอะไรบ้างที่ใส่โซดา", a:[
-   "น้ำผึ้งมะนาวโซดา โมฮีโต้","ฝรั่งแช่บ๊วย โมฮีโต้","น้ำผึ้งมะนาวโซดา ฝรั่งแช่บ๊วย","ถูกทุกข้อ"], c:3},
- {q:"เมนูต้มซุปอะไรบ้างที่ไม่ใส่เนื้อสัตว์", a:[
-   "ต้มผักหวาน ต้มยำเห็ดรวม","แกงลาว ต้มแซ่บกระดูกอ่อน","แกงลาว ต้มผักหวาน","ต้มยำเห็ดรวม แกงลาว"], c:3},
- {q:"เมนูส้มตำอะไรบ้างที่ใส่หมูยอ", a:["ตำมั่ว ตำซั่ว","ตำหมูยอ ตำซั่ว","ตำมั่ว ตำเส้นเล็ก","ตำมั่ว ตำโคราช"], c:2},
-];
-
-/* ชุดคำถามที่ 2 (จากไฟล์ Excel) */
-window.QUESTIONS_2 = [
+/* ชุดคำถามเริ่มต้นของเว็บ (c = ลำดับคำตอบที่ถูก เริ่มนับจาก 0)
+   แก้ไขได้จากหน้า Admin > "แก้ไข / เพิ่มชุดคำถาม" แล้วกด "ดาวน์โหลด host.html" เพื่อนำขึ้นเว็บ
+   ส่วนระหว่าง SETS-START และ SETS-END ถูกเขียนทับอัตโนมัติ */
+/*SETS-START*/
+window.DEFAULT_SETS = [
+{"name":"ชุดที่ 1","questions":[
+ {"q": "เมนู Signature ของร้านส้มตำนัว มีเมนูอะไรบ้าง", "a": ["ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง", "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมูทอด คอหมูย่าง", "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู ไก่ย่าง", "ตำซั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง"], "c": 0},
+ {"q": "เมนูที่ใส่ขนมจีนมีเมนูอะไรบ้าง", "a": ["ตำมั่ว ตำเส้นเล็ก ผัดขนมจีน", "ตำมั่ว ยำวุ้นเส้น ผัดขนมจีน", "ตำมั่ว ตำซั่ว ผัดขนมจีน", "ตำมั่ว ตำเส้นเล็ก ยำรวมมิตร"], "c": 1},
+ {"q": "ปลาที่นำมาทำเมนูอาหารในร้านส้มตำนัวมีปลาอะไรบ้าง", "a": ["ปลานิล ปลากระพง ปลาดุก", "ปลาดุก ปลาแซลมอน ปลากระพง", "ปลากระพง ปลาดุก ปลาทับทิม", "ถูกทั้งข้อ 1 และ 2"], "c": 0},
+ {"q": "เมนูตำอะไรในร้านที่ใส่ กะปิ", "a": ["ตำมั่ว", "ตำมะม่วง", "ตำเส้นเล็ก", "ตำหลวงพระบาง"], "c": 3},
+ {"q": "เมนูอาหารอะไรบ้างที่ใส่เห็ดฟาง", "a": ["ต้มยำกุ้ง ต้มผักหวาน ยำเห็ดรวม", "แกงลาว ต้มแซ่บกระดูกอ่อน ลาบเป็ดคั่ว", "ต้มยำเห็ดรวม ยำรวมมิตร ต้มยำปลากระพง", "ถูกทุกข้อ"], "c": 0},
+ {"q": "เครื่องดื่มอะไรบ้างที่ทำมาจากผลไม้สด", "a": ["น้ำลำไยสีทอง แตงโมปั่น", "แตงโมปั่น มะพร้าวปั่น", "มะพร้าวปั่น ชามะนาว", "มะม่วงปั่น ลำไยสีทอง"], "c": 1},
+ {"q": "เมนูส้มตำอะไรบ้างที่ใส่ถั่วลิสงคั่ว", "a": ["ตำไทย ตำไทยปู ตำเส้นเล็ก", "ตำข้าวโพด ตำโคราช ตำไทย", "ตำไทย ตำปู ตำมั่วไทย", "ตำไทย ตำไทยไข่เค็ม ตำปู"], "c": 1},
+ {"q": "เมนูอะไรบ้างที่ใส่ปลาร้าหรือน้ำนัว", "a": ["ลาบหมู ต้มผักหวาน ยำรวมมิตร", "น้ำตกคอหมูย่าง ต้มยำเห็ด ยำแซลมอน", "ตับหวาน ผัดขนมจีน ยำมาม่า", "ผัดขนมจีน ต้มผักหวาน ยำคอหมูย่าง"], "c": 2},
+ {"q": "น้ำจิ้มแจ่วเสิร์ฟคู่เมนูกับอะไรบ้าง", "a": ["หมูยอสด คอหมูย่าง ไก่ย่าง ไข่เจียว", "คอหมูย่าง ไก่ตะกร้า เนื้อย่าง หมูแดดเดียว", "เนื้อย่าง กุ้งฝอยทอด ปลาทอดกรอบ หมูยอทอด", "ไก่ย่าง คอหมูย่าง ไก่ตะกร้า เนื้อย่าง"], "c": 3},
+ {"q": "เมนูอาหารอะไรบ้างที่ใส่ไข่", "a": ["ข้าวผัดหมูแดด ข้าวผัดประจำบ้าน ผัดขนมจีน ไข่เจียว", "ข้าวผัดประจำบ้าน ผัดขนมจีน ไข่เจียวหมูสับ", "ข้าวผัดคอหมูย่าง ผัดผักหวาน ข้าวผัดประจำบ้าน", "ผัดผักหวาน ข้าวผัดประจำบ้าน ข้าวผัดประจำบ้าน ไข่เจียว"], "c": 2},
+ {"q": "เมนูส้มตำอะไรบ้างที่มีวัตถุดิบที่เป็นส่วนผสมของเนื้อสัตว์", "a": ["ตำเส้นเล็ก ตำมั่ว ตำหลวงพระบาง ตำหมูยอ", "ตำแซลมอน ตำมั่ว ตำเส้นเล็ก ตำซั่ว", "ตำเส้นเล็ก ตำหมูยอ ตำกุ้งสุก ตำซั่ว", "ตำซั่ว ตำแซลมอน ตำกุ้งสด ตำมั่ว"], "c": 0},
+ {"q": "เมนูผัดขนมจีน ใส่ส่วนผสมและมีวัตถุดิบอะไรบ้าง", "a": ["หมูยอ หมูหยอง แครอท กากหมู", "หมูยอ หมูหยอง แครอท แคบหมู", "หมูยอ หมูหยอง กุนเชียง กากหมู", "ถูกทุกข้อ"], "c": 1},
+ {"q": "เครื่องดื่มอะไรบ้างที่ใส่โซดา", "a": ["น้ำผึ้งมะนาวโซดา โมฮีโต้", "ฝรั่งแช่บ๊วย โมฮีโต้", "น้ำผึ้งมะนาวโซดา ฝรั่งแช่บ๊วย", "ถูกทุกข้อ"], "c": 3},
+ {"q": "เมนูต้มซุปอะไรบ้างที่ไม่ใส่เนื้อสัตว์", "a": ["ต้มผักหวาน ต้มยำเห็ดรวม", "แกงลาว ต้มแซ่บกระดูกอ่อน", "แกงลาว ต้มผักหวาน", "ต้มยำเห็ดรวม แกงลาว"], "c": 3},
+ {"q": "เมนูส้มตำอะไรบ้างที่ใส่หมูยอ", "a": ["ตำมั่ว ตำซั่ว", "ตำหมูยอ ตำซั่ว", "ตำมั่ว ตำเส้นเล็ก", "ตำมั่ว ตำโคราช"], "c": 2}
+]},
+{"name":"ชุดที่ 2","questions":[
  {"q": "เมนู Signature ของร้านส้มตำนัว มีเมนูอะไรบ้าง", "a": ["ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง", "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมูทอด คอหมูย่าง", "ตำมั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู ไก่ย่าง", "ตำซั่ว ไก่ตะกร้า ต้มแซ่บกระดูกอ่อน ผัดขนมจีน ลาบหมู คอหมูย่าง"], "c": 0},
  {"q": "เมนูที่ใส่ขนมจีนมีเมนูอะไรบ้าง", "a": ["ตำมั่ว ตำเส้นเล็ก ผัดขนมจีน", "ตำมั่ว ยำวุ้นเส้น ผัดขนมจีน", "ตำมั่ว ตำซั่ว ผัดขนมจีน", "ตำมั่ว ตำเส้นเล็ก ยำรวมมิตร"], "c": 1},
  {"q": "ปลาที่นำมาทำเมนูอาหารในร้านส้มตำนัวมีปลาอะไรบ้าง", "a": ["ปลานิล ปลากระพง ปลาดุก", "ปลาดุก ปลาแซลมอน ปลากระพง", "ปลากระพง ปลาดุก ปลาทับทิม", "ถูกทั้งข้อ 1 และ 2"], "c": 3},
@@ -2652,14 +2638,745 @@ window.QUESTIONS_2 = [
  {"q": "เครื่องดื่มอะไรบ้างที่ใส่โซดา", "a": ["น้ำผึ้งมะนาวโซดา โมฮีโต้", "ฝรั่งแช่บ๊วย โมฮีโต้", "น้ำผึ้งมะนาวโซดา ฝรั่งแช่บ๊วย", "ถูกทุกข้อ"], "c": 3},
  {"q": "เมนูต้มซุปอะไรบ้างที่ไม่ใส่เนื้อสัตว์", "a": ["ต้มผักหวาน ต้มยำเห็ดรวม", "แกงลาว ต้มแซ่บกระดูกอ่อน", "แกงลาว ต้มผักหวาน", "ต้มยำเห็ดรวม แกงลาว"], "c": 3},
  {"q": "เมนูส้มตำอะไรบ้างที่ใส่หมูยอ", "a": ["ตำมั่ว ตำซั่ว", "ตำหมูยอ ตำซั่ว", "ตำมั่ว ตำเส้นเล็ก", "ตำมั่ว ตำโคราช"], "c": 2}
-,
+]}
 ];
+/*SETS-END*/
+</script>
+<script>
+/* ---- qedit.js : จัดการชุดคำถาม (แก้ไข / เพิ่ม / นำเข้า Excel · Text · PowerPoint / ส่งออก) ---- */
+(function () {
+  const LS_KEY = 'stn_qsets_v1';
+  const SHAPE_NAMES = ['สามเหลี่ยม', 'ข้าวหลามตัด', 'วงกลม', 'สี่เหลี่ยม'];
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const norm = s => String(s == null ? '' : s).replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  const defJson = JSON.stringify(window.DEFAULT_SETS || []);
 
-/* รายการชุดคำถามให้ Admin เลือก — เพิ่มชุดใหม่ได้โดยเพิ่มบรรทัดในรายการนี้ */
-window.QUESTION_SETS = [
- { name: 'ชุดที่ 1', questions: window.QUESTIONS },
- { name: 'ชุดที่ 2', questions: window.QUESTIONS_2 },
-];
+  /* ---------- ที่เก็บชุดคำถาม (เก็บในเบราว์เซอร์เครื่องนี้) ---------- */
+  function cleanSet(s) {
+    return {
+      name: norm(s && s.name) || 'ชุดคำถาม',
+      questions: ((s && s.questions) || []).map(q => ({
+        q: norm(q.q),
+        a: [0, 1, 2, 3].map(i => norm((q.a || [])[i])),
+        c: Number.isInteger(q.c) && q.c >= 0 && q.c < 4 ? q.c : -1
+      }))
+    };
+  }
+  function readStore() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
+  function writeStore(sets) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ base: defJson, sets })); return true; } catch (e) { return false; }
+  }
+  window.QUESTION_SETS = clone(window.DEFAULT_SETS || []).map(cleanSet);
+  const QS = window.QS = { outdated: false, local: false };
+  (function load() {
+    const st = readStore();
+    if (!st || !Array.isArray(st.sets) || !st.sets.length) return;
+    const sets = st.sets.map(cleanSet);
+    if (JSON.stringify(sets) === JSON.stringify(window.QUESTION_SETS)) { writeStore(sets); return; }
+    QUESTION_SETS.splice(0, QUESTION_SETS.length, ...sets);
+    QS.local = true;
+    if (st.base !== defJson) QS.outdated = true;   // ชุดบนเว็บถูกอัปเดตหลังจากที่แก้ไว้ในเครื่องนี้
+  })();
+  QS.save = () => { QS.local = JSON.stringify(QUESTION_SETS) !== JSON.stringify(clone(window.DEFAULT_SETS || []).map(cleanSet)); return writeStore(QUESTION_SETS); };
+  QS.resetToWeb = () => { QUESTION_SETS.splice(0, QUESTION_SETS.length, ...clone(window.DEFAULT_SETS || []).map(cleanSet)); try { localStorage.removeItem(LS_KEY); } catch (e) {} QS.local = false; QS.outdated = false; };
+  QS.keepLocal = () => { QS.outdated = false; QS.save(); };
+  const qIssue = q => !q.q ? 'ยังไม่มีคำถาม' : q.a.some(x => !x) ? 'ตัวเลือกยังไม่ครบ 4 ข้อ' : q.c < 0 ? 'ยังไม่ได้เลือกคำตอบที่ถูก' : '';
+  QS.issues = s => s.questions.reduce((n, q) => n + (qIssue(q) ? 1 : 0), 0);
+  QS.valid = s => !!s && s.questions.length > 0 && QS.issues(s) === 0;
+
+  /* ---------- อ่านไฟล์ ZIP (xlsx / pptx เป็นไฟล์ zip) ---------- */
+  async function unzip(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let e = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('ไม่ใช่ไฟล์ Office แบบใหม่ (.xlsx / .pptx)');
+    const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+    const files = new Map(), td = new TextDecoder();
+    for (let k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+      const name = td.decode(u8.subarray(p + 46, p + 46 + nl));
+      const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+      files.set(name.replace(/\\/g, '/'), { method, data: u8.subarray(ds, ds + csize) });
+      p += 46 + nl + xl + cl;
+    }
+    const cache = new Map();
+    const get = async name => {
+      name = name.replace(/^\//, '');
+      if (cache.has(name)) return cache.get(name);
+      const f = files.get(name); if (!f) return null;
+      let out = f.data;
+      if (f.method === 8) out = new Uint8Array(await new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      const t = td.decode(out); cache.set(name, t); return t;
+    };
+    return { files, get };
+  }
+  const parseXml = t => new DOMParser().parseFromString(t, 'application/xml');
+  const NS = (el, tag) => el ? [...el.getElementsByTagNameNS('*', tag)] : [];
+  const kid = (el, tag) => el ? [...el.children].find(c => c.localName === tag) : null;
+  const attrL = (el, local) => { if (!el) return null; for (const a of el.attributes) if (a.localName === local) return a.value; return null; };
+  function resolvePath(base, target) {
+    if (target.startsWith('/')) return target.slice(1);
+    const parts = base.split('/'); parts.pop();
+    for (const seg of target.split('/')) { if (seg === '..') parts.pop(); else if (seg !== '.') parts.push(seg); }
+    return parts.join('/');
+  }
+  async function rels(z, path) {
+    const dir = path.split('/'); const file = dir.pop();
+    const t = await z.get((dir.length ? dir.join('/') + '/' : '') + '_rels/' + file + '.rels');
+    const m = {}; if (!t) return m;
+    NS(parseXml(t), 'Relationship').forEach(r => m[r.getAttribute('Id')] = { target: resolvePath(path, r.getAttribute('Target')), type: r.getAttribute('Type') || '' });
+    return m;
+  }
+
+  /* ---------- ตัวช่วยแยกคำถาม / ตัวเลือก / เฉลย ---------- */
+  const MARK_RE = /^\s*[*✓✔☑✅]+\s*|\s*[*✓✔☑✅]+\s*$|\s*[(（]\s*(?:ถูก|ถูกต้อง|correct)\s*[)）]\s*/gi;
+  const hasMark = s => { MARK_RE.lastIndex = 0; const r = MARK_RE.test(s); MARK_RE.lastIndex = 0; return r; };
+  const stripMark = s => norm(String(s).replace(MARK_RE, ' '));
+  const OPT_LABEL = /^\s*[(（]?\s*(?:ตัวเลือก(?:ที่)?\s*)?([ก-ง]|[A-Da-d]|[1-4])\s*[.)）\]:：]\s*/;
+  const optLabelIdx = s => { const m = String(s).match(OPT_LABEL); return m ? labelToIdx(m[1]) : -1; };
+  const stripOpt = s => norm(String(s).replace(OPT_LABEL, ''));
+  const Q_LABEL = /^\s*(?:(?:ข้อ(?:ที่)?|Q|No\.?|คำถาม(?:ที่)?)\s*\d+\s*[.):：-]?|\d+\s*[.):：])\s*/i;
+  const stripQ = s => norm(String(s).replace(Q_LABEL, ''));
+  const ANS_LINE = /^\s*(?:เฉลย|คำตอบที่ถูก(?:ต้อง)?|ข้อที่ถูก|คำตอบ|ตอบ|answer|ans|correct)\s*[:：=-]\s*(.+)$/i;
+  function labelToIdx(v) {
+    v = norm(v).replace(/^(?:ข้อ|ตัวเลือก)(?:ที่)?\s*/, '').replace(/[.)）\]:：]$/, '');
+    if (/^[1-4]$/.test(v)) return +v - 1;
+    let i = 'กขคง'.indexOf(v); if (v.length === 1 && i >= 0) return i;
+    i = 'abcd'.indexOf(v.toLowerCase()); if (v.length === 1 && i >= 0) return i;
+    return -1;
+  }
+  function answerToIdx(v, opts) {
+    v = norm(v); if (!v) return -1;
+    const i = labelToIdx(v); if (i >= 0) return i;
+    const m = v.match(/^[(（]?\s*([ก-ง]|[A-Da-d]|[1-4])\s*[.)）\]:：]/); if (m) return labelToIdx(m[1]);
+    const t = stripOpt(stripMark(v)).toLowerCase();
+    return opts.findIndex(o => norm(o).toLowerCase() === t);
+  }
+  function finishQ(raw, warn) {
+    const q = { q: norm(raw.q), a: raw.a.slice(0, 4).map(norm), c: raw.c };
+    if (raw.a.length > 4) warn.push(`ข้อ "${q.q.slice(0, 30)}…" มีตัวเลือกเกิน 4 ข้อ ใช้แค่ 4 ข้อแรก`);
+    if (q.c >= 4) q.c = -1;
+    while (q.a.length < 4) q.a.push('');
+    if (!(q.c >= 0) && raw.ans != null) q.c = answerToIdx(raw.ans, q.a);
+    if (!(q.c >= 0)) q.c = -1;
+    return q;
+  }
+
+  /* ---------- ตาราง (Excel / CSV) → คำถาม ---------- */
+  // rows: [[{v, mk}]]  mk = เซลล์ถูกระบายสี
+  function fromRows(rows) {
+    const warn = [];
+    const cellV = (r, c) => (rows[r] && rows[r][c] && norm(rows[r][c].v)) || '';
+    const cellM = (r, c) => !!(rows[r] && rows[r][c] && rows[r][c].mk);
+    const width = Math.max(0, ...rows.map(r => r ? r.length : 0));
+    // 1) มีหัวตาราง "คำถาม"
+    for (let hr = 0; hr < Math.min(rows.length, 12); hr++) {
+      const hdr = [...Array(width)].map((_, c) => cellV(hr, c));
+      const qCol = hdr.findIndex(h => /^(?:คำถาม|โจทย์|question)/i.test(h));
+      if (qCol < 0) continue;
+      const optRe = /^(?:ตัวเลือก|choice|option|ช้อยส์|คำตอบ\s*(?:ที่\s*)?[1-4ก-งA-D]$)|^(?:[1-4]|[ก-ง]|[A-Da-d])[.)]?$/i;
+      const ansRe = /เฉลย|ที่ถูก|ข้อถูก|answer|correct|^ถูก$|^คำตอบ$/i;
+      let ansCol = hdr.findIndex((h, c) => c !== qCol && ansRe.test(h) && !optRe.test(h));
+      let optCols = hdr.map((h, c) => c).filter(c => c !== qCol && c !== ansCol && optRe.test(hdr[c]));
+      if (optCols.length < 2) optCols = hdr.map((h, c) => c).filter(c => c > qCol && c !== ansCol).slice(0, 4);
+      const out = [];
+      for (let r = hr + 1; r < rows.length; r++) {
+        const q = cellV(r, qCol); if (!q) continue;
+        const raw = { q: stripQ(q), a: [], c: -1, ans: ansCol >= 0 ? cellV(r, ansCol) : null };
+        optCols.forEach(c => {
+          let v = cellV(r, c); if (!v && raw.a.length >= 4) return;
+          if (hasMark(v) || cellM(r, c)) raw.c = raw.a.length;
+          raw.a.push(stripOpt(stripMark(v)));
+        });
+        while (raw.a.length && !raw.a[raw.a.length - 1] && raw.a.length > 4) raw.a.pop();
+        out.push(finishQ(raw, warn));
+      }
+      if (out.length) return { questions: out, warn };
+    }
+    // 2) แถวละข้อ ไม่มีหัวตาราง (คำถาม + 4 ตัวเลือก + เฉลย อยู่แถวเดียวกัน)
+    const filled = rows.map(r => (r || []).map((x, c) => ({ c, v: norm(x && x.v), mk: !!(x && x.mk) })).filter(x => x.v));
+    const nonEmpty = filled.filter(r => r.length);
+    const wide = nonEmpty.filter(r => r.filter(x => !/^\d+$/.test(x.v)).length >= 5);
+    if (nonEmpty.length && wide.length >= nonEmpty.length * 0.5) {
+      const out = [];
+      wide.forEach(r => {
+        let cells = r.slice(); if (/^\d+[.)]?$/.test(cells[0].v)) cells.shift();
+        const raw = { q: stripQ(cells[0].v), a: [], c: -1, ans: cells[5] ? cells[5].v : null };
+        cells.slice(1, 5).forEach(x => { if (hasMark(x.v) || x.mk) raw.c = raw.a.length; raw.a.push(stripOpt(stripMark(x.v))); });
+        out.push(finishQ(raw, warn));
+      });
+      return { questions: out, warn };
+    }
+    // 3) แบบแนวตั้ง: แถวคำถาม ตามด้วยแถวตัวเลือก 4 แถว (เช่น ไฟล์ Excel เดิมของเกม)
+    const score = [...Array(width)].map((_, c) => rows.reduce((n, r, ri) => { const v = cellV(ri, c); return n + (v.length > 3 && !/^\d+(\.\d+)?$/.test(v) ? 1 : 0); }, 0));
+    const textCol = score.indexOf(Math.max(...score));
+    if (textCol < 0 || score[textCol] === 0) return { questions: [], warn };
+    let labelCol = -1;
+    for (let c = textCol - 1; c >= 0; c--) {
+      const vals = rows.map((r, ri) => cellV(ri, c)).filter(Boolean);
+      if (vals.length && vals.filter(v => v.length <= 4).length >= vals.length * 0.8) { labelCol = c; break; }
+    }
+    const out = []; let cur = null;
+    const close = () => { if (cur) out.push(finishQ(cur, warn)); cur = null; };
+    rows.forEach((r, ri) => {
+      const t = cellV(ri, textCol);
+      if (!t) { if (cur && cur.a.length >= 2) cur.closed = true; return; }
+      const am = t.match(ANS_LINE);
+      if (am && cur) { cur.ans = am[1]; return; }
+      const lab = labelCol >= 0 ? cellV(ri, labelCol) : '';
+      const mk = cellM(ri, textCol) || (labelCol >= 0 && cellM(ri, labelCol)) ||
+        (r || []).some((x, c) => c !== textCol && c !== labelCol && x && /^(?:✓|✔|☑|✅|ถูก|correct|\*)$/i.test(norm(x.v)));
+      if (!cur || cur.closed || cur.a.length >= 4 || Q_LABEL.test(t) && !OPT_LABEL.test(t) && cur.a.length >= 2) {
+        close(); cur = { q: stripQ(t), a: [], c: -1, ans: null };
+      } else {
+        if (mk || hasMark(t)) cur.c = cur.a.length;
+        cur.a.push(stripOpt(stripMark(t)));
+      }
+      void lab;
+    });
+    close();
+    return { questions: out.filter(q => q.q && q.a.some(Boolean)), warn };
+  }
+
+  /* ---------- Excel (.xlsx) ---------- */
+  async function parseXlsx(buf) {
+    const z = await unzip(buf);
+    const wbPath = 'xl/workbook.xml', wb = parseXml(await z.get(wbPath) || '');
+    const wbRels = await rels(z, wbPath);
+    const sst = []; const sstT = await z.get('xl/sharedStrings.xml');
+    if (sstT) NS(parseXml(sstT), 'si').forEach(si => sst.push(NS(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')));
+    // สีพื้นเซลล์
+    const marked = [];
+    const stT = await z.get('xl/styles.xml');
+    if (stT) {
+      const st = parseXml(stT);
+      const fills = NS(kid(st.documentElement, 'fills'), 'fill').map(f => {
+        const pf = kid(f, 'patternFill'); if (!pf) return !!kid(f, 'gradientFill');
+        const pt = pf.getAttribute('patternType'); if (!pt || pt === 'none') return false;
+        const fg = kid(pf, 'fgColor'); if (!fg) return false;
+        const rgb = fg.getAttribute('rgb'), th = fg.getAttribute('theme'), ix = fg.getAttribute('indexed');
+        if (rgb) return !/^(?:FF)?FFFFFF$|^00000000$/i.test(rgb);
+        if (th != null) return th !== '0';
+        if (ix != null) return !['9', '64', '65', '1'].includes(ix);
+        return false;
+      });
+      NS(kid(st.documentElement, 'cellXfs'), 'xf').forEach((xf, i) => marked[i] = !!fills[+(xf.getAttribute('fillId') || 0)]);
+    }
+    const colIdx = ref => { const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1; let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+    const result = [];
+    for (const sh of NS(wb, 'sheet')) {
+      if (sh.getAttribute('state') === 'hidden') continue;
+      const rel = wbRels[attrL(sh, 'id')]; if (!rel) continue;
+      const x = await z.get(rel.target); if (!x) continue;
+      const rows = [];
+      NS(parseXml(x), 'row').forEach(row => {
+        const ri = +(row.getAttribute('r') || rows.length + 1) - 1; const cells = [];
+        NS(row, 'c').forEach((c, k) => {
+          let ci = colIdx(c.getAttribute('r')); if (ci < 0) ci = k;
+          const t = c.getAttribute('t'); let v = '';
+          if (t === 's') v = sst[+(kid(c, 'v') || {}).textContent] || '';
+          else if (t === 'inlineStr') v = NS(c, 't').map(e => e.textContent).join('');
+          else { const ve = kid(c, 'v'); v = ve ? ve.textContent : ''; if (t === 'b') v = v === '1' ? 'TRUE' : 'FALSE'; }
+          cells[ci] = { v, mk: !!marked[+(c.getAttribute('s') || 0)] };
+        });
+        rows[ri] = cells;
+      });
+      for (let i = 0; i < rows.length; i++) if (!rows[i]) rows[i] = [];
+      const r = fromRows(rows);
+      if (r.questions.length) result.push({ name: sh.getAttribute('name'), ...r });
+    }
+    return result;
+  }
+
+  /* ---------- PowerPoint (.pptx) ---------- */
+  async function parsePptx(buf, fname) {
+    const z = await unzip(buf);
+    const presPath = 'ppt/presentation.xml', pres = parseXml(await z.get(presPath) || '');
+    const pRels = await rels(z, presPath);
+    let slides = NS(pres, 'sldId').map(s => (pRels[attrL(s, 'id')] || {}).target).filter(Boolean);
+    if (!slides.length) slides = [...z.files.keys()].filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => +a.match(/(\d+)\.xml/)[1] - +b.match(/(\d+)\.xml/)[1]);
+    const warn = [], out = [];
+    const paraInfo = p => {
+      const runs = NS(p, 'r').filter(r => norm(NS(r, 't').map(t => t.textContent).join('')));
+      const text = norm(NS(p, 't').map(t => t.textContent).join(''));
+      const rp = runs.length ? kid(runs[0], 'rPr') : null;
+      const fmt = rp ? [rp.getAttribute('b') === '1', (rp.getAttribute('u') || 'none') !== 'none', !!kid(rp, 'highlight'),
+        (() => { const sf = kid(rp, 'solidFill'); const c = sf && sf.firstElementChild; return c ? (c.getAttribute('val') || '') : ''; })()].join('|') : '';
+      return { text, fmt };
+    };
+    for (const sp of slides) {
+      const t = await z.get(sp); if (!t) continue;
+      const doc = parseXml(t);
+      const shapes = [];
+      [...NS(doc, 'sp'), ...NS(doc, 'graphicFrame')].forEach((el, order) => {
+        const ph = NS(el, 'ph')[0], type = ph ? (ph.getAttribute('type') || 'body') : '';
+        if (['sldNum', 'dt', 'ftr', 'hdr'].includes(type)) return;
+        const off = NS(el, 'off')[0];
+        const paras = el.localName === 'graphicFrame' ? NS(el, 'tc').map(tc => paraInfo(tc)) : NS(kid(el, 'txBody'), 'p').map(paraInfo);
+        const ps = paras.filter(p => p.text);
+        if (!ps.length) return;
+        shapes.push({ title: type === 'title' || type === 'ctrTitle', order, x: off ? +off.getAttribute('x') : null, y: off ? +off.getAttribute('y') : null, ps });
+      });
+      const body = shapes.filter(s => !s.title);
+      if (body.length && body.every(s => s.y != null)) body.sort((a, b) => (Math.abs(a.y - b.y) < 200000 ? a.x - b.x : a.y - b.y));
+      const titleShape = shapes.find(s => s.title);
+      let qText, paras = body.flatMap(s => s.ps);
+      if (titleShape) qText = titleShape.ps.map(p => p.text).join(' ');
+      else if (paras.length) qText = paras.shift().text;
+      let ans = null;
+      paras = paras.filter(p => { const m = p.text.match(ANS_LINE); if (m) { ans = m[1]; return false; } return true; });
+      // โน้ตของสไลด์
+      const sRels = await rels(z, sp);
+      const notesRel = Object.values(sRels).find(r => /notesSlide$/.test(r.type));
+      if (notesRel && ans == null) {
+        const nt = await z.get(notesRel.target);
+        if (nt) NS(kid(parseXml(nt).documentElement, 'cSld'), 'p').forEach(p => { const m = norm(NS(p, 't').map(x => x.textContent).join('')).match(ANS_LINE); if (m && ans == null) ans = m[1]; });
+      }
+      const isAnsSlide = /เฉลย|answer/i.test(qText || '') && paras.length < 2;
+      if (paras.length < 2 || isAnsSlide) {
+        const last = out[out.length - 1];
+        if (last && last.c < 0) { const v = ans || (isAnsSlide ? paras.map(p => p.text).join(' ') : null); if (v) last.c = answerToIdx(v, last.a); }
+        continue;
+      }
+      const raw = { q: stripQ(qText || ''), a: [], c: -1, ans };
+      paras.forEach(p => { if (hasMark(p.text)) raw.c = raw.a.length; raw.a.push(stripOpt(stripMark(p.text))); });
+      if (raw.c < 0 && ans == null && paras.length >= 3) {
+        const f = paras.slice(0, 4).map(p => p.fmt), uniq = f.filter(x => f.filter(y => y === x).length === 1);
+        if (uniq.length === 1 && f.length - 1 >= 2 && new Set(f).size === 2) raw.c = f.indexOf(uniq[0]);
+      }
+      out.push(finishQ(raw, warn));
+    }
+    return [{ name: fname, questions: out, warn }];
+  }
+
+  /* ---------- ข้อความ (.txt / วางข้อความ / .csv) ---------- */
+  function splitCsv(text, sep) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(f); f = ''; }
+      else if (ch === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (ch !== '\r') f += ch;
+    }
+    row.push(f); rows.push(row);
+    return rows.map(r => r.map(v => ({ v, mk: false })));
+  }
+  function parseText(text, fname) {
+    text = String(text).replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    const lines = text.split('\n');
+    const ne = lines.filter(l => l.trim());
+    const isCsv = /\.csv$/i.test(fname || '');
+    if (isCsv || (ne.length && ne.filter(l => l.includes('\t')).length >= ne.length * 0.5)) {
+      const r = fromRows(splitCsv(text, isCsv && !text.includes('\t') ? (ne[0].split(';').length > ne[0].split(',').length ? ';' : ',') : '\t'));
+      return [{ name: (fname || '').replace(/\.[^.]+$/, ''), ...r }];
+    }
+    const warn = [], out = []; let cur = null;
+    const close = () => { if (cur && cur.q) out.push(finishQ(cur, warn)); cur = null; };
+    const isLabeled = t => optLabelIdx(t) >= 0 || /^[-•▪●]\s/.test(t);
+    // แบ่งเป็นก้อนตามบรรทัดว่าง: 1 ก้อน = 1 ข้อ (คำถาม 1–2 บรรทัด + ตัวเลือก 4 บรรทัด)
+    const blocks = text.split(/\n\s*\n/).map(b => b.split('\n').map(norm).filter(Boolean)).filter(b => b.length);
+    if (blocks.length >= 2 || (blocks[0] && blocks[0].length <= 7)) {
+      const rest = [];
+      blocks.forEach(b => {
+        let ans = null; const L = b.filter(t => { const m = t.match(ANS_LINE); if (m) { ans = m[1]; return false; } return true; });
+        if (L.length < 3 || L.length > 7) { rest.push(b); return; }
+        let fo = L.findIndex((t, i) => i > 0 && isLabeled(t));
+        if (fo < 0) fo = Math.max(1, L.length - 4);
+        const raw = { q: stripQ(L.slice(0, fo).join(' ')), a: [], c: -1, ans };
+        L.slice(fo).forEach(t => { if (hasMark(t)) raw.c = raw.a.length; raw.a.push(stripOpt(stripMark(t.replace(/^[-•▪●]\s+/, '')))); });
+        out.push(finishQ(raw, warn));
+      });
+      if (!rest.length) return [{ name: (fname || '').replace(/\.[^.]+$/, ''), questions: out, warn }];
+      lines.length = 0; rest.forEach(b => lines.push(...b, ''));
+    }
+    lines.forEach(line => {
+      const t = norm(line);
+      if (!t) { if (cur && cur.a.length >= 2) cur.closed = true; return; }
+      const am = t.match(ANS_LINE);
+      if (am && cur) { cur.ans = am[1]; return; }
+      const startsQ = /^\s*(?:ข้อ(?:ที่)?|Q|คำถาม(?:ที่)?)\s*\d+/i.test(t);
+      if (!cur || cur.closed || cur.a.length >= 4 || (startsQ && cur.a.length >= 2)) { close(); cur = { q: stripQ(t), a: [], c: -1, ans: null }; return; }
+      if (!cur.a.length && optLabelIdx(t) < 0 && !hasMark(t) && !/^[-•▪●]\s/.test(t)) { cur.q = norm(cur.q + ' ' + t); return; } // คำถามยาวหลายบรรทัด
+      if (hasMark(t)) cur.c = cur.a.length;
+      cur.a.push(stripOpt(stripMark(t.replace(/^[-•▪●]\s+/, ''))));
+    });
+    close();
+    return [{ name: (fname || '').replace(/\.[^.]+$/, ''), questions: out.filter(q => q.a.some(Boolean)), warn }];
+  }
+
+  async function parseFile(file) {
+    const n = file.name || '';
+    if (/\.(xls|ppt|doc)$/i.test(n)) throw new Error('ไฟล์นี้เป็นรุ่นเก่า (.xls/.ppt) กรุณาเปิดแล้ว Save As เป็น .xlsx หรือ .pptx ก่อน');
+    const base = n.replace(/\.[^.]+$/, '');
+    if (/\.(xlsx|xlsm)$/i.test(n)) return (await parseXlsx(await file.arrayBuffer())).map(s => ({ ...s, name: s.name && s.name !== 'Sheet1' ? s.name : base }));
+    if (/\.pptx$/i.test(n)) return parsePptx(await file.arrayBuffer(), base);
+    if (/\.json$/i.test(n)) {
+      const j = JSON.parse(await file.text()); const arr = Array.isArray(j) ? j : (j.sets || [j]);
+      return arr.map(s => ({ ...cleanSet(s), warn: [] }));
+    }
+    if (/\.(txt|csv|tsv|text)$/i.test(n) || (file.type || '').startsWith('text')) return parseText(await file.text(), n);
+    throw new Error('รองรับเฉพาะไฟล์ .xlsx, .pptx, .txt, .csv');
+  }
+  QS.parseFile = parseFile; QS.parseText = parseText; QS.parseXlsx = parseXlsx; QS.parsePptx = parsePptx;
+
+  /* ---------- เขียนไฟล์ ZIP / Excel ---------- */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const te = new TextEncoder(), parts = [], cent = []; let off = 0;
+    files.forEach(([name, str]) => {
+      const nm = te.encode(name), d = te.encode(str), crc = crc32(d);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, d);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      cent.push(new Uint8Array(c.buffer), nm);
+      off += 30 + nm.length + d.length;
+    });
+    const cs = cent.reduce((n, a) => n + a.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cent, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  const xe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  function buildXlsx(sets) {
+    const used = new Set();
+    const names = sets.map((s, i) => { let n = (s.name || 'ชุด' + (i + 1)).replace(/[\[\]:*?/\\]/g, ' ').slice(0, 28).trim() || 'ชุด' + (i + 1); let m = n, k = 2; while (used.has(m.toLowerCase())) m = n.slice(0, 25) + ' ' + k++; used.add(m.toLowerCase()); return m; });
+    const cell = (ref, v, s) => `<c r="${ref}" t="inlineStr"${s ? ` s="${s}"` : ''}><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+    const num = (ref, v, s) => `<c r="${ref}"${s ? ` s="${s}"` : ''}><v>${v}</v></c>`;
+    const sheetXml = s => {
+      let rows = `<row r="1">${['ข้อ', 'คำถาม', 'ตัวเลือก 1', 'ตัวเลือก 2', 'ตัวเลือก 3', 'ตัวเลือก 4', 'คำตอบที่ถูก (1-4)'].map((h, i) => cell('ABCDEFG'[i] + 1, h, 1)).join('')}</row>`;
+      s.questions.forEach((q, i) => {
+        const r = i + 2;
+        rows += `<row r="${r}">${num('A' + r, i + 1, 3)}${cell('B' + r, q.q, 3)}${q.a.map((a, k) => cell('CDEF'[k] + r, a, k === q.c ? 2 : 3)).join('')}${q.c >= 0 ? num('G' + r, q.c + 1, 4) : cell('G' + r, '', 4)}</row>`;
+      });
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="48" customWidth="1"/><col min="3" max="6" width="30" customWidth="1"/><col min="7" max="7" width="16" customWidth="1"/></cols><sheetData>${rows}</sheetData></worksheet>`;
+    };
+    const files = [
+      ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${xe(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Tahoma"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC8102E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFDDDDDD"/></left><right style="thin"><color rgb="FFDDDDDD"/></right><top style="thin"><color rgb="FFDDDDDD"/></top><bottom style="thin"><color rgb="FFDDDDDD"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf fillId="3" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)])
+    ];
+    return zipStore(files);
+  }
+  function download(blob, name) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  QS.buildXlsx = buildXlsx;
+  const fileSafe = s => String(s).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'questions';
+  const TEMPLATE = [{ name: 'ตัวอย่าง', questions: [
+    { q: 'เมนูไหนเป็นเมนู Signature ของร้าน', a: ['ตำมั่ว', 'ข้าวผัดกะเพรา', 'ราดหน้า', 'ผัดไทย'], c: 0 },
+    { q: 'ตำซั่วใช้เส้นอะไร', a: ['เส้นใหญ่', 'ขนมจีน', 'วุ้นเส้น', 'มาม่า'], c: 1 }] }];
+
+  /* ---------- สร้าง host.html ที่ฝังชุดคำถามล่าสุด ---------- */
+  QS.setsToJs = sets => 'window.DEFAULT_SETS = [\n' + sets.map(s => '{"name":' + JSON.stringify(s.name) + ',"questions":[\n' +
+    s.questions.map(q => ' ' + JSON.stringify({ q: q.q, a: q.a, c: q.c })).join(',\n') + '\n]}').join(',\n') + '\n];\n';
+  QS.patchSource = (src, sets) => {
+    const a = src.indexOf('/*SETS-START*/'), b = src.indexOf('/*SETS-END*/');
+    if (a < 0 || b < a) throw new Error('ไฟล์นี้ไม่ใช่ host.html ของเกม');
+    return src.slice(0, a + 14) + '\n' + QS.setsToJs(sets).replace(/</g, '\\u003c') + src.slice(b);
+  };
+  async function downloadHost() {
+    let src = null;
+    try { if (location.protocol.startsWith('http')) { const r = await fetch(location.href.split('#')[0].split('?')[0], { cache: 'no-store' }); if (r.ok) src = await r.text(); } } catch (e) {}
+    if (!src || !src.includes('/*SETS-START*/')) {
+      src = await new Promise(res => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.html'; inp.onchange = async () => res(inp.files[0] ? await inp.files[0].text() : null); inp.click(); });
+      if (!src) return;
+    }
+    try { download(new Blob([QS.patchSource(src, QUESTION_SETS)], { type: 'text/html' }), 'host.html'); } catch (e) { toast(e.message, true); }
+  }
+
+  /* ================== หน้าจอ ================== */
+  const css = document.createElement('style');
+  css.textContent = `
+.qm{width:100%;max-width:1000px;color:var(--ink)}
+.qm-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;flex-wrap:wrap}
+.qm-top h2{font-size:30px;font-weight:800;flex:1;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.qm .panel{background:var(--cream);border-radius:20px;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.15);margin-bottom:16px}
+.qm .tools{display:flex;gap:10px;flex-wrap:wrap}
+.qm .sbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:16px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 #CDB89A}
+.qm .sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #CDB89A}
+.qm .sbtn.pri{background:var(--papaya);color:#fff;box-shadow:0 4px 0 #26651F}
+.qm .sbtn.red{background:var(--chili);color:#fff;box-shadow:0 4px 0 var(--chili-dk)}
+.qm .sbtn.sm{font-size:14px;padding:7px 12px}
+.qm .sbtn:disabled{opacity:.45;cursor:default}
+.qm .setrow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #EEDDC4;border-radius:14px;padding:12px 14px;margin-top:10px;flex-wrap:wrap}
+.qm .setrow .nm{flex:1;min-width:200px;font-size:20px;font-weight:700}
+.qm .setrow .nm small{display:block;font-size:14px;font-weight:400;color:#7A6352}
+.qm .ok{color:var(--papaya);font-weight:700}.qm .bad{color:var(--chili);font-weight:700}
+.qm .banner2{border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:16px;background:#FFF0C2;border:2px solid #F3D27A;color:var(--ink)}
+.qm .banner2.warn{background:#FFE3E3;border-color:#F3A6A6}
+.qm .help{font-size:15px;color:#6B5444;line-height:1.6}
+.qm .help code{background:#fff;border-radius:6px;padding:1px 6px;font-size:14px}
+.qm .qcard{background:#fff;border:2px solid #EEDDC4;border-radius:16px;padding:14px;margin-top:12px}
+.qm .qcard.err{border-color:#F08A8A;box-shadow:0 0 0 3px rgba(214,40,57,.15)}
+.qm .qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qm .qhead b{font-size:18px;flex:1}
+.qm .qhead .iss{font-size:14px;color:var(--chili);font-weight:600}
+.qm textarea,.qm input.t{width:100%;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #E9D7BC;background:#fff;color:var(--ink);outline:none;resize:vertical}
+.qm textarea:focus,.qm input.t:focus{border-color:var(--papaya)}
+.qm .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qm .opt{display:flex;align-items:center;gap:8px;border-radius:12px;padding:6px 8px 6px 6px;background:#F7F1E7;border:2px solid transparent}
+.qm .opt.right{background:#E2F4DF;border-color:var(--papaya)}
+.qm .opt .sh{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:7px}
+.qm .opt.c0 .sh{background:var(--a1)}.qm .opt.c1 .sh{background:var(--a2)}.qm .opt.c2 .sh{background:var(--a3)}.qm .opt.c3 .sh{background:var(--a4)}
+.qm .opt input.t{font-size:16px;padding:8px 10px}
+.qm .opt label{flex:none;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.qm .opt input[type=radio]{width:20px;height:20px;accent-color:var(--papaya)}
+.qm .ib{border:0;background:#F3E9DA;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
+.qm .ib:hover{background:#EAD9BF}
+.qm .sticky{position:sticky;bottom:28px;z-index:4;display:flex;gap:10px;justify-content:flex-end;align-items:center;background:rgba(255,246,230,.97);border-radius:16px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-top:16px;flex-wrap:wrap}
+.qm .sticky .sum{flex:1;font-size:16px;min-width:180px}
+.qmodal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.qmodal .box{background:var(--cream);color:var(--ink);border-radius:20px;padding:22px;width:100%;max-width:720px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.qmodal h3{font-size:24px;font-weight:800;color:var(--chili);margin-bottom:10px}
+.qmodal .imp{background:#fff;border:2px solid #EEDDC4;border-radius:14px;padding:12px;margin-top:10px}
+.qmodal .imp ol{margin:8px 0 0 22px;font-size:15px;color:#4A382C}
+.qmodal select{font-size:16px;padding:8px 12px}
+.qtoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:30;background:var(--papaya);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pop .3s ease;font-size:17px;max-width:90vw;text-align:center}
+.qtoast.bad{background:#3A0710}
+@media (max-width:700px){.qm .opts{grid-template-columns:1fr}}
+`;
+  document.head.appendChild(css);
+
+  function toast(msg, bad) {
+    const t = document.createElement('div'); t.className = 'qtoast' + (bad ? ' bad' : ''); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+  }
+  function modal(html, onMount) {
+    const m = document.createElement('div'); m.className = 'qmodal';
+    m.innerHTML = `<div class="box qm">${html}</div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    onMount && onMount(m, close);
+    return close;
+  }
+  function askConfirm(msg, okText = 'ตกลง', danger) {
+    return new Promise(res => modal(`<h3>${esc(msg)}</h3><div class="tools" style="justify-content:flex-end;margin-top:16px">
+      <button class="sbtn" data-x="0">ยกเลิก</button><button class="sbtn ${danger ? 'red' : 'pri'}" data-x="1">${esc(okText)}</button></div>`,
+      (m, close) => m.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { close(); res(b.dataset.x === '1'); })));
+  }
+  const scrEl = () => document.getElementById('screen');
+  function show(html) { const s = scrEl(); s.innerHTML = html; s.style.animation = 'none'; s.offsetHeight; s.style.animation = ''; window.scrollTo(0, 0); return s; }
+  const setStatus = s => !s.questions.length ? '<span class="bad">⚠ ยังไม่มีคำถาม</span>'
+    : QS.issues(s) ? `<span class="bad">⚠ ยังไม่ครบ ${QS.issues(s)} ข้อ (ยังใช้เล่นไม่ได้)</span>` : '<span class="ok">✓ พร้อมใช้</span>';
+
+  /* ---------- หน้ารวมชุดคำถาม ---------- */
+  QS.openManager = function manager() {
+    const sets = QUESTION_SETS;
+    const s = show(`<div class="qm">
+      <div class="qm-top"><button class="iconbtn" id="qmBack">← กลับ</button><h2>จัดการชุดคำถาม</h2></div>
+      ${QS.outdated ? `<div class="banner2 warn">⚠️ ชุดคำถามบนเว็บถูกอัปเดตใหม่ แต่เครื่องนี้ยังใช้ชุดที่เคยแก้ไว้
+        <div class="tools" style="margin-top:8px"><button class="sbtn sm pri" id="useWeb">ใช้ชุดจากเว็บ</button><button class="sbtn sm" id="keepLocal">ใช้ชุดในเครื่องนี้ต่อ</button></div></div>` : ''}
+      <div class="panel">
+        <div class="tools">
+          <button class="sbtn pri" id="qmNew">＋ สร้างชุดใหม่</button>
+          <button class="sbtn" id="qmImport">📥 นำเข้าไฟล์ (Excel / Text / PowerPoint)</button>
+          <button class="sbtn" id="qmPaste">📋 วางข้อความ</button>
+          <button class="sbtn" id="qmTpl">⬇️ เทมเพลต Excel</button>
+        </div>
+        <input type="file" id="qmFile" accept=".xlsx,.xlsm,.pptx,.txt,.csv,.tsv,.json,.xls,.ppt" multiple style="display:none">
+        <div id="qmList">${sets.map((x, i) => `<div class="setrow">
+          <div class="nm">${esc(x.name)}<small>${x.questions.length} ข้อ · ${setStatus(x)}</small></div>
+          <button class="ib" data-up="${i}" title="เลื่อนขึ้น" ${i ? '' : 'disabled'}>↑</button>
+          <button class="ib" data-dn="${i}" title="เลื่อนลง" ${i < sets.length - 1 ? '' : 'disabled'}>↓</button>
+          <button class="sbtn sm pri" data-ed="${i}">✏️ แก้ไข</button>
+          <button class="sbtn sm" data-cp="${i}">⧉ ทำสำเนา</button>
+          <button class="sbtn sm" data-xl="${i}">⬇️ Excel</button>
+          <button class="sbtn sm red" data-rm="${i}" ${sets.length > 1 ? '' : 'disabled'}>🗑 ลบ</button></div>`).join('')}</div>
+      </div>
+      <div class="panel">
+        <b style="font-size:18px">💾 บันทึกให้ทุกเครื่องใช้ได้</b>
+        <p class="help" style="margin:6px 0 10px">การแก้ไขในหน้านี้บันทึกไว้ใน<b>เบราว์เซอร์ของเครื่องนี้</b>ทันที ถ้าต้องการให้เครื่องอื่นใช้ชุดเดียวกัน
+          ให้กด "ดาวน์โหลด host.html" แล้วนำไปอัปโหลดทับไฟล์เดิมบน GitHub ${QS.local ? '<br><span class="bad">● เครื่องนี้มีชุดคำถามที่แก้ไว้ และยังไม่ได้อัปขึ้นเว็บ</span>' : '<br><span class="ok">● ชุดคำถามในเครื่องนี้ตรงกับบนเว็บ</span>'}</p>
+        <div class="tools">
+          <button class="sbtn pri" id="qmHost">⬇️ ดาวน์โหลด host.html</button>
+          <button class="sbtn" id="qmAllXl">⬇️ ส่งออกทุกชุดเป็น Excel</button>
+          <button class="sbtn" id="qmReset" ${QS.local ? '' : 'disabled'}>↺ คืนค่าเป็นชุดจากเว็บ</button>
+        </div>
+      </div></div>`);
+    $('#qmBack').onclick = () => setupScreen();
+    if (QS.outdated) {
+      $('#useWeb').onclick = () => { QS.resetToWeb(); toast('ใช้ชุดคำถามจากเว็บแล้ว'); manager(); };
+      $('#keepLocal').onclick = () => { QS.keepLocal(); manager(); };
+    }
+    $('#qmNew').onclick = () => editor(-1, { name: 'ชุดใหม่ ' + (sets.length + 1), questions: [{ q: '', a: ['', '', '', ''], c: -1 }] });
+    $('#qmImport').onclick = () => $('#qmFile').click();
+    $('#qmFile').onchange = async e => {
+      const files = [...e.target.files]; e.target.value = '';
+      const found = [], errs = [];
+      for (const f of files) { try { (await parseFile(f)).forEach(x => found.push(x)); } catch (er) { errs.push(`${f.name}: ${er.message}`); } }
+      importPreview(found, errs);
+    };
+    $('#qmPaste').onclick = pasteDialog;
+    $('#qmTpl').onclick = () => download(buildXlsx(TEMPLATE), 'เทมเพลตชุดคำถาม.xlsx');
+    $('#qmHost').onclick = downloadHost;
+    $('#qmAllXl').onclick = () => download(buildXlsx(sets), 'ชุดคำถามทั้งหมด.xlsx');
+    $('#qmReset').onclick = async () => { if (await askConfirm('คืนค่าเป็นชุดคำถามจากเว็บ? ชุดที่แก้ไว้ในเครื่องนี้จะหายไป', 'คืนค่า', true)) { QS.resetToWeb(); toast('คืนค่าแล้ว'); manager(); } };
+    s.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editor(+b.dataset.ed, clone(sets[+b.dataset.ed])));
+    s.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { const i = +b.dataset.cp, c = clone(sets[i]); c.name += ' (สำเนา)'; sets.splice(i + 1, 0, c); QS.save(); toast('ทำสำเนาแล้ว'); manager(); });
+    s.querySelectorAll('[data-xl]').forEach(b => b.onclick = () => { const x = sets[+b.dataset.xl]; download(buildXlsx([x]), fileSafe(x.name) + '.xlsx'); });
+    s.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+      const i = +b.dataset.rm;
+      if (await askConfirm(`ลบชุด "${sets[i].name}"?`, 'ลบ', true)) { sets.splice(i, 1); if (H.settings.set >= sets.length) H.settings.set = 0; QS.save(); toast('ลบแล้ว'); manager(); }
+    });
+    const mv = (i, d) => { const [x] = sets.splice(i, 1); sets.splice(i + d, 0, x); if (H.settings.set === i) H.settings.set = i + d; else if (H.settings.set === i + d) H.settings.set = i; QS.save(); manager(); };
+    s.querySelectorAll('[data-up]').forEach(b => b.onclick = () => mv(+b.dataset.up, -1));
+    s.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => mv(+b.dataset.dn, 1));
+  };
+
+  /* ---------- วางข้อความ ---------- */
+  const TEXT_HELP = `<div class="help">พิมพ์คำถาม แล้วตามด้วยตัวเลือก 4 บรรทัด ใส่ <code>*</code> หน้าตัวเลือกที่ถูก หรือเขียนบรรทัด <code>เฉลย: 2</code> เว้น 1 บรรทัดระหว่างข้อ<br>
+    <pre style="background:#fff;border-radius:10px;padding:10px;margin-top:6px;font-family:inherit;font-size:14px;white-space:pre-wrap">1. ตำซั่วใช้เส้นอะไร
+ก. เส้นใหญ่
+*ข. ขนมจีน
+ค. วุ้นเส้น
+ง. มาม่า
+
+2. เมนูไหนเป็น Signature
+ตำมั่ว
+ข้าวผัด
+ราดหน้า
+ผัดไทย
+เฉลย: 1</pre></div>`;
+  function pasteDialog() {
+    modal(`<h3>📋 วางข้อความคำถาม</h3>${TEXT_HELP}
+      <textarea id="ptx" rows="10" style="margin-top:10px" placeholder="วางข้อความที่นี่ (คัดลอกจาก Word, LINE, Excel ก็ได้)"></textarea>
+      <div class="tools" style="justify-content:flex-end;margin-top:12px"><button class="sbtn" id="pc">ยกเลิก</button><button class="sbtn pri" id="pg">แปลงเป็นคำถาม ▶</button></div>`,
+      (m, close) => {
+        m.querySelector('#pc').onclick = close;
+        m.querySelector('#pg').onclick = () => {
+          const v = m.querySelector('#ptx').value; if (!v.trim()) return;
+          const r = parseText(v, 'ข้อความที่วาง'); r[0].name = 'ชุดใหม่ ' + (QUESTION_SETS.length + 1);
+          close(); importPreview(r, []);
+        };
+        setTimeout(() => m.querySelector('#ptx').focus(), 50);
+      });
+  }
+
+  /* ---------- ตรวจผลการนำเข้า ---------- */
+  function importPreview(found, errs) {
+    found = found.filter(f => f.questions && f.questions.length);
+    if (!found.length) {
+      modal(`<h3>นำเข้าไม่สำเร็จ</h3><p class="help">${errs.length ? errs.map(esc).join('<br>') : 'ไม่พบคำถามในไฟล์ ตรวจรูปแบบไฟล์อีกครั้ง หรือดาวน์โหลดเทมเพลต Excel ไปกรอก'}</p>${TEXT_HELP}
+        <div class="tools" style="justify-content:flex-end;margin-top:12px"><button class="sbtn pri" id="ok">ตกลง</button></div>`, (m, close) => m.querySelector('#ok').onclick = close);
+      return;
+    }
+    const sets = QUESTION_SETS;
+    const target = sel => `<option value="new" selected>สร้างเป็นชุดใหม่</option>` + sets.map((s, i) => `<option value="r${i}">แทนที่ชุด: ${esc(s.name)}</option><option value="a${i}">ต่อท้ายชุด: ${esc(s.name)}</option>`).join('');
+    modal(`<h3>📥 ตรวจสอบก่อนนำเข้า</h3>
+      ${errs.map(e => `<div class="banner2 warn">${esc(e)}</div>`).join('')}
+      ${found.map((f, k) => { const miss = f.questions.filter(q => qIssue(q)).length; return `<div class="imp">
+        <div class="setting-row"><div><label class="f">ชื่อชุด</label><input class="t" data-nm="${k}" value="${esc(f.name || 'ชุดใหม่')}"></div>
+        <div><label class="f">นำเข้าเป็น</label><select data-tg="${k}">${target()}</select></div></div>
+        <p style="margin-top:8px">พบ <b>${f.questions.length}</b> ข้อ ${miss ? `· <span class="bad">${miss} ข้อต้องแก้ต่อ (เช่น ยังไม่มีเฉลย)</span>` : '· <span class="ok">ครบทุกข้อ</span>'}</p>
+        ${(f.warn || []).slice(0, 3).map(w => `<div class="help">• ${esc(w)}</div>`).join('')}
+        <ol>${f.questions.slice(0, 3).map(q => `<li>${esc(q.q)}<br><small>${q.a.map((a, i) => i === q.c ? `<b style="color:var(--papaya)">✓ ${esc(a || '—')}</b>` : esc(a || '—')).join(' · ')}</small></li>`).join('')}${f.questions.length > 3 ? '<li style="list-style:none;opacity:.7">…</li>' : ''}</ol></div>`; }).join('')}
+      <div class="tools" style="justify-content:flex-end;margin-top:14px"><button class="sbtn" id="ic">ยกเลิก</button><button class="sbtn pri" id="ig">นำเข้าแล้วเปิดตรวจทาน ▶</button></div>`,
+      (m, close) => {
+        m.querySelector('#ic').onclick = close;
+        m.querySelector('#ig').onclick = () => {
+          let openIdx = -1;
+          found.forEach((f, k) => {
+            const name = norm(m.querySelector(`[data-nm="${k}"]`).value) || 'ชุดใหม่';
+            const tg = m.querySelector(`[data-tg="${k}"]`).value;
+            const qs = f.questions.map(q => cleanSet({ questions: [q] }).questions[0]);
+            if (tg === 'new') { sets.push({ name, questions: qs }); openIdx = sets.length - 1; }
+            else { const i = +tg.slice(1); if (tg[0] === 'r') sets[i] = { name, questions: qs }; else sets[i].questions.push(...qs); openIdx = i; }
+          });
+          QS.save(); close();
+          toast('นำเข้าแล้ว ตรวจทานแล้วกดบันทึก');
+          if (found.length === 1) editor(openIdx, clone(sets[openIdx])); else manager();
+        };
+      });
+  }
+  const manager = () => QS.openManager();
+
+  /* ---------- หน้าแก้ไขชุดคำถาม ---------- */
+  function editor(idx, E) {
+    let dirty = false;
+    const s = show(`<div class="qm">
+      <div class="qm-top"><button class="iconbtn" id="edBack">← กลับ</button><h2>${idx < 0 ? 'สร้างชุดใหม่' : 'แก้ไขชุดคำถาม'}</h2></div>
+      <div class="panel"><label class="f" for="edName" style="margin-top:0">ชื่อชุด</label><input class="t" id="edName" maxlength="60" value="${esc(E.name)}"></div>
+      <div id="edList"></div>
+      <div class="tools" style="margin-top:14px"><button class="sbtn" id="edAdd">＋ เพิ่มข้อ</button></div>
+      <div class="sticky"><div class="sum" id="edSum"></div><button class="sbtn" id="edCancel">ยกเลิก</button><button class="sbtn pri" id="edSave">💾 บันทึกชุดนี้</button></div>
+    </div>`);
+    const list = $('#edList');
+    const qcard = (q, i) => {
+      const iss = qIssue(q);
+      return `<div class="qcard ${iss ? 'err' : ''}" data-q="${i}">
+        <div class="qhead"><b>ข้อ ${i + 1}</b>${iss ? `<span class="iss">⚠ ${iss}</span>` : ''}
+          <button class="ib" data-act="up" title="เลื่อนขึ้น" ${i ? '' : 'disabled'}>↑</button>
+          <button class="ib" data-act="dn" title="เลื่อนลง" ${i < E.questions.length - 1 ? '' : 'disabled'}>↓</button>
+          <button class="ib" data-act="dup" title="ทำซ้ำข้อนี้">⧉</button>
+          <button class="ib" data-act="del" title="ลบข้อนี้">🗑</button></div>
+        <textarea rows="2" data-f="q" placeholder="พิมพ์คำถาม">${esc(q.q)}</textarea>
+        <div class="opts">${q.a.map((a, k) => `<div class="opt c${k} ${q.c === k ? 'right' : ''}">
+          <span class="sh" title="${SHAPE_NAMES[k]}">${SHAPES[k]}</span>
+          <input class="t" data-f="a${k}" value="${esc(a)}" placeholder="ตัวเลือกที่ ${k + 1}">
+          <label><input type="radio" name="c${i}" data-f="c" value="${k}" ${q.c === k ? 'checked' : ''}> ถูก</label></div>`).join('')}</div></div>`;
+    };
+    const summary = () => {
+      const n = E.questions.length, bad = E.questions.filter(q => qIssue(q)).length;
+      $('#edSum').innerHTML = `${n} ข้อ · ${bad ? `<span class="bad">⚠ ยังไม่ครบ ${bad} ข้อ</span>` : '<span class="ok">✓ ครบทุกข้อ พร้อมใช้</span>'}`;
+    };
+    const render = () => { list.innerHTML = E.questions.map(qcard).join(''); summary(); };
+    const refreshCard = i => {
+      const el = list.querySelector(`[data-q="${i}"]`), q = E.questions[i], iss = qIssue(q);
+      el.classList.toggle('err', !!iss);
+      const head = el.querySelector('.qhead'); let sp = head.querySelector('.iss');
+      if (iss) { if (!sp) { sp = document.createElement('span'); sp.className = 'iss'; head.querySelector('b').after(sp); } sp.textContent = '⚠ ' + iss; } else if (sp) sp.remove();
+      el.querySelectorAll('.opt').forEach((o, k) => o.classList.toggle('right', q.c === k));
+      summary();
+    };
+    list.addEventListener('input', e => {
+      const f = e.target.dataset.f, card = e.target.closest('[data-q]'); if (!f || !card) return;
+      const i = +card.dataset.q, q = E.questions[i]; dirty = true;
+      if (f === 'q') q.q = e.target.value; else if (f[0] === 'a') q.a[+f[1]] = e.target.value; else if (f === 'c') q.c = +e.target.value;
+      refreshCard(i);
+    });
+    list.addEventListener('change', e => { if (e.target.dataset.f === 'c') { const i = +e.target.closest('[data-q]').dataset.q; E.questions[i].c = +e.target.value; dirty = true; refreshCard(i); } });
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const i = +b.closest('[data-q]').dataset.q, act = b.dataset.act; dirty = true;
+      if (act === 'up' || act === 'dn') { const j = act === 'up' ? i - 1 : i + 1; [E.questions[i], E.questions[j]] = [E.questions[j], E.questions[i]]; }
+      else if (act === 'dup') E.questions.splice(i + 1, 0, clone(E.questions[i]));
+      else if (act === 'del') { if (!(await askConfirm(`ลบข้อ ${i + 1}?`, 'ลบ', true))) return; E.questions.splice(i, 1); }
+      render();
+    });
+    $('#edName').oninput = e => { E.name = e.target.value; dirty = true; };
+    $('#edAdd').onclick = () => {
+      E.questions.push({ q: '', a: ['', '', '', ''], c: -1 }); dirty = true; render();
+      const last = list.lastElementChild; last.scrollIntoView({ behavior: 'smooth', block: 'center' }); last.querySelector('textarea').focus();
+    };
+    const leave = async () => { if (!dirty || await askConfirm('ออกโดยไม่บันทึก? สิ่งที่แก้จะหายไป', 'ออกโดยไม่บันทึก', true)) manager(); };
+    $('#edBack').onclick = leave; $('#edCancel').onclick = leave;
+    $('#edSave').onclick = async () => {
+      const clean = cleanSet(E);
+      if (!clean.questions.length) { toast('ต้องมีอย่างน้อย 1 ข้อ', true); return; }
+      const bad = QS.issues(clean);
+      if (bad) {
+        const first = clean.questions.findIndex(q => qIssue(q));
+        const go = await askConfirm(`ยังมี ${bad} ข้อที่ไม่ครบ ชุดนี้จะยังใช้เล่นไม่ได้จนกว่าจะแก้ครบ บันทึกไว้ก่อนไหม?`, 'บันทึกไว้ก่อน');
+        if (!go) { const el = list.querySelector(`[data-q="${first}"]`); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      }
+      if (idx < 0) QUESTION_SETS.push(clean); else QUESTION_SETS[idx] = clean;
+      const ok = QS.save(); dirty = false;
+      toast(ok ? 'บันทึกแล้ว' : 'บันทึกในเครื่องไม่สำเร็จ (พื้นที่เบราว์เซอร์เต็ม?)', !ok);
+      manager();
+    };
+    render();
+  }
+})();
 
 </script>
 <script>
@@ -2920,8 +3637,8 @@ const timeLabel = v => v < 60 ? `${v} วินาที` : (v % 60 ? `${Math.fl
 const lsx = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const setIdx = i => (i >= 0 && i < QUESTION_SETS.length) ? i : 0;
 const setOf = i => QUESTION_SETS[setIdx(i)];
-const setLabel = i => `${setOf(i).name} (${setOf(i).questions.length} ข้อ)`;
-const setOptions = sel => QUESTION_SETS.map((s, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(setLabel(i))}</option>`).join('');
+const setLabel = i => `${setOf(i).name} (${setOf(i).questions.length} ข้อ)${QS.valid(setOf(i)) ? '' : ' ⚠ ยังไม่ครบ'}`;
+const setOptions = sel => QUESTION_SETS.map((s, i) => `<option value="${i}" ${i === sel ? 'selected' : ''} ${QS.valid(s) ? '' : 'disabled'}>${esc(setLabel(i))}</option>`).join('');
 const countOptions = (len, sel) => `<option value="0">ทั้งหมด (${len} ข้อ)</option>` + [5, 10, 15, 20].filter(n => n < len).map(n => `<option value="${n}" ${n === sel ? 'selected' : ''}>${n} ข้อ</option>`).join('');
 H.settings.set = setIdx(+(lsx.get('stn_set') || 0));
 const online = () => [...H.players.values()].filter(p => p.online);
@@ -2936,6 +3653,10 @@ function setupScreen(err) {
    <div class="card">
      <label class="f" for="qs" style="margin-top:0">ชุดคำถาม</label>
      <select id="qs">${setOptions(H.settings.set)}</select>
+     <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px">
+       ${QS.outdated ? '<span style="font-size:14px;color:var(--chili)">⚠ ชุดคำถามบนเว็บมีอัปเดตใหม่</span>' : (QS.local ? '<span style="font-size:14px;color:#7A6352">ใช้ชุดคำถามที่แก้ไว้ในเครื่องนี้</span>' : '')}
+       <button class="btn ghost" id="manage" style="font-size:16px;padding:8px 16px;box-shadow:0 4px 0 #CDB89A">✏️ แก้ไข / เพิ่มชุดคำถาม</button>
+     </div>
      <div class="setting-row">
        <div><label class="f" for="tm">เวลาต่อข้อ</label>
          <select id="tm">${TIME_OPTS.map(v => `<option value="${v}" ${v === H.settings.time ? 'selected' : ''}>${timeLabel(v)}</option>`).join('')}</select></div>
@@ -2948,8 +3669,10 @@ function setupScreen(err) {
      ${err ? `<div class="err">⚠️ ${esc(err)}</div>` : ''}
    </div>`;
   $('#qs').onchange = () => { const n = +$('#nq').value; $('#nq').innerHTML = countOptions(setOf(+$('#qs').value).questions.length, n); };
+  $('#manage').onclick = () => { Snd.init(); Snd.fx.click(); QS.openManager(); };
   $('#create').onclick = () => {
     H.settings = { time: +$('#tm').value, count: +$('#nq').value, shuffle: $('#sh').checked, showText: $('#st').checked, set: setIdx(+$('#qs').value) };
+    if (!QS.valid(setOf(H.settings.set))) return setupScreen('ชุดคำถามนี้ยังไม่ครบ กด "แก้ไข / เพิ่มชุดคำถาม" เพื่อแก้ให้ครบก่อน');
     lsx.set('stn_set', H.settings.set);
     Snd.init(); Snd.fx.click(); createRoom();
   };
@@ -3109,6 +3832,7 @@ function beginGame() {
   // ลบผู้เล่นที่หลุดไปแล้ว และรีเซ็ตคะแนน
   [...H.players.values()].forEach(p => { if (!p.online) H.players.delete(p.pid); });
   H.players.forEach(p => Object.assign(p, { score: 0, streak: 0, best: 0, correct: 0, res: null, hist: {} }));
+  if (!QS.valid(setOf(H.settings.set))) { const sel = $('#lqs'); if (sel) sel.focus(); return; }
   H.qs = setOf(H.settings.set).questions;
   let order = H.qs.map((_, i) => i);
   if (H.settings.shuffle) for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
